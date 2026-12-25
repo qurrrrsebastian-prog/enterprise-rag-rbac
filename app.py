@@ -207,7 +207,7 @@ def main_app(user: dict) -> None:
     # --- Ask -------------------------------------------------------------- #
     with tabs[0]:
         st.subheader("❓ Tanya Dokumen")
-        question = st.text_input("Pertanyaan:", "Berapa nilai kontrak Mega Tower?")
+        question = st.text_input("Pertanyaan:", "Berapa nilai kontrak Gedung Contoh A?")
         if st.button("🔍 Jawab", type="primary"):
             q = sanitize_input(question, 1000)
             try:
