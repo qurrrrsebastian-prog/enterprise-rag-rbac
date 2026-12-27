@@ -1,81 +1,33 @@
-# Project #19 — Enterprise RAG with RBAC
+# Document Q&A with Role-Based Access
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?style=flat&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat&logo=streamlit&logoColor=white" />
-  <img src="https://img.shields.io/badge/RBAC-Security-green?style=flat&logo=shield&logoColor=white" />
-  <img src="https://img.shields.io/badge/RAG-7B2CBF?style=flat" />
-  <img src="https://img.shields.io/badge/License-MIT-green?style=flat" />
-</p>
+The same question can give a different answer depending on who asks. Admin, Staff and Intern each see a different set of documents, and the AI only receives the documents that role may open.
 
-> RAG Document Q&A enterprise dengan Role-Based Access Control: Admin / Staff / Intern. Setiap role punya akses dokumen berbeda.
+A learning project from June 2026, built with AI assistance.
 
----
+## What it does
 
-## Demo Langsung
+- Admin reads all documents, Staff reads staff and intern documents, Intern reads intern documents only.
+- Search is simple keyword matching, not a vector database.
+- Login with hashed passwords, automatic logout when idle, an access log, and user management for Admin.
 
-[![Deploy to Streamlit Cloud](https://img.shields.io/badge/Deploy-Streamlit%20Cloud-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://share.streamlit.io/deploy?repository=qurrrrsebastian-prog/enterprise-rag-rbac)
+## Good to know
 
-**Tech Stack:** `LangChain` · `ChromaDB` · `RBAC` · `Streamlit` · `Auth`
+The documents are sample text. The demo accounts are defined in `database.py` with simple passwords, so change them before using this for anything real.
 
----
+## Run it
 
-## Fitur
-
-| Fitur | Status |
-|-------|--------|
-| Role-based access control | ✅ |
-| 3 roles: Admin / Staff / Intern | ✅ |
-| Document access by role | ✅ |
-| RAG Q&A dengan source | ✅ |
-| User management | ✅ |
-| Tema gelap AVA purple | ✅ |
-
----
-
-## Cara Menjalankan
+The AI features need a free [Groq](https://console.groq.com) API key in `GROQ_API_KEY`.
 
 ```bash
 git clone https://github.com/qurrrrsebastian-prog/enterprise-rag-rbac.git
 cd enterprise-rag-rbac
 pip install -r requirements.txt
-$env:GEMINI_API_KEY="your_api_key_here"
+export GROQ_API_KEY="your_key"   # PowerShell: $env:GROQ_API_KEY="your_key"
 streamlit run app.py
 ```
 
-## Deploy ke Streamlit Cloud (GRATIS)
+## Built with
 
-1. [share.streamlit.io](https://share.streamlit.io) → Login GitHub
-2. **New app** → Pilih repo ini
-3. Tambahkan secret: `GEMINI_API_KEY`
-4. **Deploy**
+Python, Streamlit, Groq (Llama 3.3 70B), SQLite, Plotly
 
----
-
-## Struktur Akses RBAC
-
-```
-┌─────────┐  ┌─────────┐  ┌─────────┐
-│  Admin  │  │  Staff  │  │  Intern │
-│  (All)  │  │ (Most)  │  │ (Limit) │
-└─────────┘  └─────────┘  └─────────┘
-```
-
----
-
-## Struktur Project
-
-```
-enterprise-rag-rbac/
-├── app.py              # Main Streamlit app (8KB)
-├── requirements.txt    # Dependencies
-├── data/               # Document storage
-├── .streamlit/
-│   └── config.toml    # AVA purple branding
-├── .gitignore
-└── LICENSE            # MIT License
-```
-
----
-
-**Dibuat oleh:** [Avatar Putra Sigit](https://github.com/qurrrrsebastian-prog)
+MIT License · [Avatar Putra Sigit](https://github.com/qurrrrsebastian-prog)
